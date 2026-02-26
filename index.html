@@ -1,0 +1,115 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liste des 100 Codes — Jah Kob</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#d4af37;--bg:#04080f;--glass:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.09);--text:#eef2ff;--muted:rgba(238,242,255,0.5);--green:#39e07a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:40px 20px;}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 10% 10%,rgba(212,175,55,.07) 0%,transparent 60%);z-index:0;pointer-events:none;}
+  .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;}
+  .header{text-align:center;margin-bottom:40px;padding:36px;background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.25);border-radius:20px;}
+  .header h1{font-size:1.8rem;font-weight:700;color:var(--gold);margin-bottom:8px;}
+  .header p{font-size:.82rem;color:var(--muted);margin-bottom:4px;}
+  .header .salt-info{display:inline-block;margin-top:14px;padding:7px 18px;background:rgba(57,224,122,.08);border:1px solid rgba(57,224,122,.2);border-radius:50px;font-family:'Space Mono',monospace;font-size:.62rem;color:var(--green);letter-spacing:1px;}
+  .warning{padding:14px 20px;background:rgba(255,180,0,.07);border:1px solid rgba(255,180,0,.25);border-radius:12px;font-size:.78rem;color:rgba(255,200,0,.85);margin-bottom:30px;text-align:center;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px;}
+  .stat{padding:16px;background:var(--glass);border:1px solid var(--border);border-radius:12px;text-align:center;}
+  .stat .n{font-family:'Space Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--gold);}
+  .stat .l{font-size:.68rem;color:var(--muted);margin-top:4px;letter-spacing:1px;text-transform:uppercase;}
+  .search-bar{width:100%;padding:12px 18px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:'Space Mono',monospace;font-size:.85rem;outline:none;margin-bottom:20px;}
+  .search-bar:focus{border-color:rgba(212,175,55,.4);box-shadow:0 0 0 3px rgba(212,175,55,.08);}
+  .search-bar::placeholder{color:var(--muted);}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+  .code-card{padding:12px 8px;background:var(--glass);border:1px solid var(--border);border-radius:10px;text-align:center;cursor:pointer;transition:all .2s;position:relative;}
+  .code-card:hover{background:rgba(212,175,55,.08);border-color:rgba(212,175,55,.35);transform:translateY(-2px);}
+  .code-card .num{font-family:'Space Mono',monospace;font-size:.55rem;color:var(--muted);margin-bottom:5px;}
+  .code-card .code{font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:2px;}
+  .code-card.copied{background:rgba(57,224,122,.08);border-color:rgba(57,224,122,.35);}
+  .code-card.copied .code{color:var(--green);}
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 24px;background:rgba(57,224,122,.15);border:1px solid rgba(57,224,122,.4);border-radius:50px;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--green);opacity:0;pointer-events:none;transition:opacity .3s;z-index:999;}
+  .toast.show{opacity:1;}
+  .footer{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--border);font-size:.68rem;color:var(--muted);}
+  .footer strong{color:var(--gold);}
+  @media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr);}.stats{grid-template-columns:1fr 1fr;}}
+  @media print{body{background:#fff;color:#000;}.code-card{border:1px solid #ccc;}.code-card .code{color:#000;}.warning,.search-bar{display:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>🔑 Liste des 100 Codes</h1>
+    <p>Géographie L1 · Université d'Antananarivo · Document Premium</p>
+    <p>Créateur : <strong style="color:var(--gold)">Jah Kob</strong> · 034 67 274 60 · 033 25 379 27</p>
+    <div class="salt-info">🔒 SHA-256 + SALT : JAH_KOB_GEO_L1_2025</div>
+  </div>
+
+  <div class="warning">⚠️ DOCUMENT CONFIDENTIEL — Réservé au créateur Jah Kob · Ne pas partager · © 2025</div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">100</div><div class="l">Codes uniques</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">Chiffres / code</div></div>
+    <div class="stat"><div class="n">SHA-256</div><div class="l">Chiffrement</div></div>
+  </div>
+
+  <input class="search-bar" type="text" id="searchInput" placeholder="🔍 Rechercher un code..." oninput="filterCodes(this.value)">
+
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">
+    <strong>Jah Kob</strong> · Géographie L1 · 100 codes SHA-256 uniques<br>Cliquez sur un code pour le copier dans le presse-papiers
+  </div>
+</div>
+<div class="toast" id="toast">✅ Code copié !</div>
+
+<script>
+const CODES = [
+  "135343","194152","384094","139765","402449","852976","225148","399380","552162","466399",
+  "586175","715778","843044","444244","393329","504614","909406","997699","723626","641935",
+  "707334","589780","621818","120244","403826","687688","301624","893229","951284","383903",
+  "531550","418879","492412","833544","618861","434216","640071","633769","193443","137054",
+  "451539","344108","862584","972690","786900","847149","760919","378440","977025","162550",
+  "986011","744735","432164","308240","648460","478619","546024","610484","311452","424673",
+  "675780","112545","330225","301995","540565","922992","977989","996388","935430","359506",
+  "671805","880050","431020","556966","913674","553504","854333","419897","972419","176669",
+  "624317","892278","855990","319519","608096","824655","257187","734044","261729","491486",
+  "900807","520394","475667","505086","720147","182098","945699","449721","732275","695555"
+];
+
+let filtered = [...CODES];
+
+function renderGrid(codes) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = codes.map((code, i) => {
+    const realIdx = CODES.indexOf(code) + 1;
+    return `<div class="code-card" id="card-${realIdx}" onclick="copyCode('${code}', ${realIdx})">
+      <div class="num">#${String(realIdx).padStart(3,'0')}</div>
+      <div class="code">${code}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterCodes(q) {
+  filtered = q ? CODES.filter(c => c.includes(q)) : [...CODES];
+  renderGrid(filtered);
+}
+
+async function copyCode(code, idx) {
+  try {
+    await navigator.clipboard.writeText(code);
+    const card = document.getElementById('card-' + idx);
+    if (card) { card.classList.add('copied'); setTimeout(() => card.classList.remove('copied'), 2000); }
+    const toast = document.getElementById('toast');
+    toast.textContent = '✅ Code ' + code + ' copié !';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  } catch(e) { alert('Code : ' + code); }
+}
+
+renderGrid(CODES);
+</script>
+</body>
+</html>
